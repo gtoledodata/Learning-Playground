@@ -43,8 +43,12 @@ function annotateTerms(root,context){
    if(!matches.length)continue;
    const fragment=document.createDocumentFragment();let offset=0;
    for(const match of matches){
+     const before=raw.slice(0,match.index).toLowerCase();
+     if((/^memory$/i.test(match[0])&&before.endsWith('from '))||
+        (/^model$/i.test(match[0])&&before.endsWith('mental '))||
+        (/^path$/i.test(match[0])&&/(learning|study|submission|data|request) $/.test(before)))continue;
      const entry=lookupWord(match[0],context);
-     if(!entry)continue;
+     if(!entry||location.hash==='#glossary/'+entry.key)continue;
      fragment.append(raw.slice(offset,match.index));
      const a=document.createElement('a');a.className='glossWord';a.href='#glossary/'+entry.key;
      a.dataset.term=entry.key;a.textContent=match[0];fragment.append(a);
